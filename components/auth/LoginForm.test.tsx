@@ -11,7 +11,6 @@ const defaultAuthContextValue = {
   user: null,
   loading: false,
   signIn: vi.fn(),
-  signUp: vi.fn(),
   signOut: vi.fn(),
 };
 

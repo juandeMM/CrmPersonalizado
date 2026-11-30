@@ -1,47 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRM para agencias de IA — app
 
-## Getting Started
+Primer esqueleto navegable del CRM: landing pública, autenticación con Firebase (email/contraseña) y,
+dentro de la app, la pestaña **Clientes** (cliente → proyecto → comentarios). El alcance completo de
+funcionalidades investigadas está documentado en [`../Planning/`](../Planning/).
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + [React](https://react.dev) + TypeScript
+- [shadcn/ui](https://ui.shadcn.com/) para los componentes de interfaz
+- [Firebase Authentication](https://firebase.google.com/docs/auth) (email/contraseña) sobre el proyecto
+  `mkthacker-crm`
+- [Vitest](https://vitest.dev) + [React Testing Library](https://testing-library.com/react) para tests
+
+## Cómo correr el proyecto
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run test
+```
+
+## Datos de clientes/proyectos: solo en el navegador (todavía)
+
+Los clientes, proyectos y comentarios se guardan en el `localStorage` del navegador, no en una base de
+datos. Si limpias los datos del sitio o cambias de navegador, se pierden. Firestore llegará en una fase
+posterior (ver `docs/superpowers/specs/`).
 
 ## UI: shadcn/ui
 
-This project's UI is built from scratch with [shadcn/ui](https://ui.shadcn.com/). It isn't an npm
-dependency you import — the shadcn CLI copies each component's source directly into
-`components/ui/`, so you own and can edit the code.
+Este proyecto construye su interfaz desde cero con [shadcn/ui](https://ui.shadcn.com/). No es una
+dependencia de npm que se importa — la CLI de shadcn copia el código de cada componente directamente en
+`components/ui/`, así que el código es propio y se puede editar.
 
-- Config lives in `components.json` (style, base color, aliases).
-- Installed components live in `components/ui/` (e.g. `components/ui/button.tsx`) and are imported as
-  `@/components/ui/<name>`.
-- To add another component: `npx shadcn@latest add <component>` (e.g. `npx shadcn@latest add select`).
+- La configuración vive en `components.json` (estilo, color base, alias).
+- Los componentes instalados viven en `components/ui/` (p. ej. `components/ui/button.tsx`) y se importan
+  como `@/components/ui/<nombre>`.
+- Para añadir otro componente: `npx shadcn@latest add <componente>` (p. ej. `npx shadcn@latest add select`).
 
-## Learn More
+## Firebase
 
-To learn more about Next.js, take a look at the following resources:
+La configuración pública del SDK web vive en `lib/firebase/config.ts` (no es secreta — ver `AGENTS.md`).
+El contexto de autenticación está en `lib/auth/AuthContext.tsx` (`useAuth()` expone `user`, `loading`,
+`signIn`, `signOut`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No hay registro público (`/signup`): el proyecto tiene la creación de cuentas restringida a
+administración, así que las cuentas se crean manualmente desde la
+[consola de Firebase](https://console.firebase.google.com/) (Authentication → Users → Add user).

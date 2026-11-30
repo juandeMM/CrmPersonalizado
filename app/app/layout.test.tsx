@@ -17,7 +17,6 @@ beforeEach(() => {
     user: fakeUser,
     loading: false,
     signIn: vi.fn(),
-    signUp: vi.fn(),
     signOut: vi.fn(),
   });
 });

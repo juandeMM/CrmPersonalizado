@@ -10,7 +10,6 @@ import {
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signOut as firebaseSignOut,
   type User,
 } from "firebase/auth";
@@ -21,7 +20,6 @@ type AuthContextValue = {
   user: User | null;
   loading: boolean;
   signIn(email: string, password: string): Promise<void>;
-  signUp(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
 };
 
@@ -52,20 +50,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function signUp(email: string, password: string) {
-    try {
-      await createUserWithEmailAndPassword(getFirebaseAuth(), email, password);
-    } catch (error) {
-      throw toMappedError(error);
-    }
-  }
-
   async function signOut() {
     await firebaseSignOut(getFirebaseAuth());
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

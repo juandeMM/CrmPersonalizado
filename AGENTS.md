@@ -4,8 +4,8 @@ Instrucciones para agentes de IA (Claude, Codex, Copilot, etc.) que trabajen en 
 
 ## Sobre este proyecto
 
-CRM personalizado para agencias de viajes. El backend/infraestructura se construye sobre **Firebase**
-(Firestore, Authentication, Cloud Functions, Hosting, Storage, según se vaya necesitando).
+CRM personalizado para agencias de inteligencia artificial. El backend/infraestructura se construye sobre
+**Firebase** (Firestore, Authentication, Cloud Functions, Hosting, Storage, según se vaya necesitando).
 
 ## Repositorio público: cuidado con lo que se publica
 
@@ -14,7 +14,7 @@ no se suba:
 
 - Credenciales, API keys, tokens o `serviceAccountKey.json` de Firebase/Google Cloud.
 - Archivos `.env` con secretos (usar `.env.example` con valores ficticios como plantilla).
-- Datos reales de clientes, viajeros o agencias (nombres, pasaportes, emails, pagos, reservas reales, etc.).
+- Datos reales de clientes o de sus proyectos (nombres, emails, contratos, comentarios internos, etc.).
   Usar siempre datos de ejemplo/ficticios para pruebas y documentación.
 - Configuración de reglas de seguridad de Firestore/Storage demasiado permisiva sin revisión.
 

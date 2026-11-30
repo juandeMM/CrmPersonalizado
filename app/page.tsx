@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 const FEATURES = [
   {
@@ -31,14 +32,9 @@ export default function Home() {
           Gestiona clientes, proyectos y la conversación con tu equipo en un solo lugar, pensado
           para cómo trabaja una agencia que vende proyectos y servicios de inteligencia artificial.
         </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button size="lg" render={<Link href="/signup" />}>
-            Crear cuenta
-          </Button>
-          <Button size="lg" variant="outline" render={<Link href="/login" />}>
-            Iniciar sesión
-          </Button>
-        </div>
+        <Link href="/login" className={cn(buttonVariants({ size: "lg" }))}>
+          Iniciar sesión
+        </Link>
       </div>
 
       <div className="mt-16 grid w-full max-w-5xl gap-6 sm:grid-cols-3">
