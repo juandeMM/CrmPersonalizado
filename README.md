@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## UI: shadcn/ui
+
+This project's UI is built from scratch with [shadcn/ui](https://ui.shadcn.com/). It isn't an npm
+dependency you import — the shadcn CLI copies each component's source directly into
+`components/ui/`, so you own and can edit the code.
+
+- Config lives in `components.json` (style, base color, aliases).
+- Installed components live in `components/ui/` (e.g. `components/ui/button.tsx`) and are imported as
+  `@/components/ui/<name>`.
+- To add another component: `npx shadcn@latest add <component>` (e.g. `npx shadcn@latest add select`).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
