@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Client } from "./types";
+import { useAuth } from "@/lib/auth/AuthContext";
 import {
   listClients,
   createClient as createClientInRepo,
@@ -10,21 +11,30 @@ import {
 } from "./clientsRepository";
 
 export function useClientsStore() {
-  const [clients, setClients] = useState<Client[]>(() => listClients());
+  const { user } = useAuth();
+  const uid = user?.uid ?? null;
+  const [clients, setClients] = useState<Client[]>(() => (uid ? listClients(uid) : []));
+
+  function refresh(currentUid: string) {
+    setClients(listClients(currentUid));
+  }
 
   function createClient(name: string) {
-    createClientInRepo(name);
-    setClients(listClients());
+    if (!uid) return;
+    createClientInRepo(uid, name);
+    refresh(uid);
   }
 
   function createProject(clientId: string, name: string) {
-    createProjectInRepo(clientId, name);
-    setClients(listClients());
+    if (!uid) return;
+    createProjectInRepo(uid, clientId, name);
+    refresh(uid);
   }
 
   function addComment(clientId: string, projectId: string, text: string) {
-    addCommentInRepo(clientId, projectId, text);
-    setClients(listClients());
+    if (!uid) return;
+    addCommentInRepo(uid, clientId, projectId, text);
+    refresh(uid);
   }
 
   return { clients, createClient, createProject, addComment };
